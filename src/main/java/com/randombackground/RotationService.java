@@ -143,11 +143,15 @@ public final class RotationService implements Disposable {
             }
             Path candidate = playOrder.get(index);
             index++;
+            long startNanos = System.nanoTime();
             Path scaled = cache.getScaled(candidate, target.width, target.height);
             if (scaled != null) {
                 applySpec(scaled, s);
                 lastPlayed = candidate;
                 prefetchUpcoming(target);
+                long costMs = (System.nanoTime() - startNanos) / 1_000_000;
+                LOG.info("RandomBackground: rotated to " + candidate.getFileName()
+                        + " (decode+cache " + costMs + " ms, position " + index + "/" + playOrder.size() + ")");
                 return;
             }
             LOG.info("RandomBackground: skipping undecodable file " + candidate);

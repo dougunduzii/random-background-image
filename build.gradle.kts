@@ -49,3 +49,8 @@ intellijPlatform {
         }
     }
 }
+
+tasks.named<org.jetbrains.intellij.platform.gradle.tasks.RunIdeTask>("runIde") {
+    // 启动时直接打开测试项目，触发 StartupActivity
+    args = listOf("E:/desktop/repos/random-background-img-jetbrains-ide/testproject")
+}
