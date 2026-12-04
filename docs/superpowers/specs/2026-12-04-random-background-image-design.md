@@ -66,7 +66,7 @@ ScaledImageCache                       RotationService（单线程调度）
 | `ScaledImageCache` | 预缩放管线 + 磁盘缓存 + LRU 清理；子采样解码 | 可单测 |
 | `RotationService` | 应用级 Service：调度器生命周期、轮换执行、预取下一张、spec 写入、scope 映射（editor/frame/both → 写/清两个 key） | 核心 |
 | `SettingsConfigurable` | 设置 UI（Kotlin UI DSL），Apply 后立即通知 RotationService 重建 | UI |
-| `NextImageAction` | View 菜单"下一张背景图"，可绑快捷键 | 小巧 |
+| `NextImageAction` | 编辑区右键菜单+编辑器选项卡右键菜单+View 菜单"立即切换下一张"，可绑快捷键 | 小巧 |
 | `RotationStartupActivity` | IDE 启动恢复轮换 | 小巧 |
 
 ## 5. 设置界面
