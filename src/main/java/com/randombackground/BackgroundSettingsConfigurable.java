@@ -23,15 +23,15 @@ import java.awt.FlowLayout;
  */
 public final class BackgroundSettingsConfigurable implements Configurable {
 
-    private static final String[] SCOPE_LABELS = {"仅编辑器区域", "整个 IDE 窗口", "编辑器 + 整个窗口"};
+    private static final String[] SCOPE_LABELS = {"Editor area only", "Entire IDE window", "Editor and IDE window"};
     private static final BackgroundSettings.Scope[] SCOPE_VALUES = {
             BackgroundSettings.Scope.EDITOR, BackgroundSettings.Scope.FRAME, BackgroundSettings.Scope.BOTH
     };
 
-    private final JBCheckBox enabledCheck = new JBCheckBox("启用背景图轮换");
+    private final JBCheckBox enabledCheck = new JBCheckBox("Enable background rotation");
     private final TextFieldWithBrowseButton pathField = new TextFieldWithBrowseButton();
-    private final JBCheckBox recursiveCheck = new JBCheckBox("包含子文件夹");
-    private final JBCheckBox randomCheck = new JBCheckBox("随机顺序播放（不勾选则按文件名顺序循环）");
+    private final JBCheckBox recursiveCheck = new JBCheckBox("Include subfolders");
+    private final JBCheckBox randomCheck = new JBCheckBox("Random order (uncheck to play in filename order)");
     private final JSpinner intervalSpinner = new JSpinner(new SpinnerNumberModel(300, 1, 86400, 1));
     private final JSpinner opacitySpinner = new JSpinner(new SpinnerNumberModel(15, 0, 100, 1));
     private final JComboBox<String> scopeCombo = new JComboBox<>(SCOPE_LABELS);
@@ -39,8 +39,8 @@ public final class BackgroundSettingsConfigurable implements Configurable {
 
     public BackgroundSettingsConfigurable() {
         FileChooserDescriptor descriptor = new FileChooserDescriptor(true, true, false, false, false, false)
-                .withTitle("选择图片路径")
-                .withDescription("选择一张图片，或包含图片的文件夹");
+                .withTitle("Select Image Path")
+                .withDescription("Select an image file or a folder containing images");
         // 原生 AWT 文件对话框在"文件+文件夹"混合模式下选择文件夹会直接关闭且不回填路径，
         // 强制使用 IDE 内置 Swing 选择器规避
         descriptor.setForcedToUseIdeaFileChooser(true);
@@ -49,25 +49,25 @@ public final class BackgroundSettingsConfigurable implements Configurable {
 
     @Override
     public @Nls String getDisplayName() {
-        return "Random Background Image（随机背景图）";
+        return "Random Background Image";
     }
 
     @Override
     public @Nullable JComponent createComponent() {
-        opacitySpinner.setToolTipText("0 = 完全透明（看不见），100 = 完全不透明。建议 10–30");
+        opacitySpinner.setToolTipText("0 = fully transparent (invisible), 100 = fully opaque. Recommended: 10-30");
         JPanel nextPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        JButton nextNowButton = new JButton("立即切换下一张");
+        JButton nextNowButton = new JButton("Switch to Next Image Now");
         nextNowButton.addActionListener(e -> RotationService.getInstance().nextImage());
         nextPanel.add(nextNowButton);
 
         panel = FormBuilder.createFormBuilder()
                 .addComponent(enabledCheck)
-                .addLabeledComponent(new JBLabel("图片路径（文件或文件夹）："), pathField, 0, false)
+                .addLabeledComponent(new JBLabel("Image path (file or folder):"), pathField, 0, false)
                 .addComponent(recursiveCheck)
                 .addComponent(randomCheck)
-                .addLabeledComponent(new JBLabel("轮换间隔（秒）："), intervalSpinner, 0, false)
-                .addLabeledComponent(new JBLabel("不透明度（%）："), opacitySpinner, 0, false)
-                .addLabeledComponent(new JBLabel("应用范围："), scopeCombo, 0, false)
+                .addLabeledComponent(new JBLabel("Rotation interval (seconds):"), intervalSpinner, 0, false)
+                .addLabeledComponent(new JBLabel("Opacity (%):"), opacitySpinner, 0, false)
+                .addLabeledComponent(new JBLabel("Apply to:"), scopeCombo, 0, false)
                 .addComponent(nextPanel)
                 .addComponentFillVertically(new JPanel(), 0)
                 .getPanel();

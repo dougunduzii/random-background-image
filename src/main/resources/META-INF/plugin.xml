@@ -3,8 +3,9 @@
     <name>Random Background Image</name>
     <vendor>local</vendor>
     <description><![CDATA[
-        自定义 IDE 背景图片，支持文件夹随机/顺序轮换、秒级轮换间隔、透明度调节。<br/>
-        图片预缩放至屏幕分辨率并磁盘缓存，内存占用极低。
+        Custom IDE background images with folder-based random or sequential rotation,
+        second-precision rotation interval, and opacity control.<br/>
+        Images are pre-scaled to screen resolution and cached on disk for minimal memory footprint.
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
@@ -23,8 +24,8 @@
     <actions>
         <action id="RandomBackground.NextImage"
                 class="com.randombackground.NextImageAction"
-                text="立即切换下一张背景图"
-                description="立即轮换到下一张背景图片">
+                text="Next Background Image"
+                description="Rotate to the next background image immediately">
             <add-to-group group-id="EditorPopupMenu" anchor="last"/>
             <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
             <add-to-group group-id="ViewMenu" anchor="last"/>
