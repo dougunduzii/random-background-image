@@ -18,6 +18,7 @@ dependencies {
     intellijPlatform {
         local("E:/GoLand 2026.3")
     }
+    implementation("com.github.gotson:webp-imageio:0.2.2")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

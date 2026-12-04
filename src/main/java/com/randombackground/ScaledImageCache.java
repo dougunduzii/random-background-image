@@ -51,6 +51,19 @@ public final class ScaledImageCache {
     private static final double MAX_EDGE_RATIO = 2.0;
     private static final float JPEG_QUALITY = 0.85f;
 
+    static {
+        // webp-imageio 的 SPI 自动发现依赖线程上下文 ClassLoader，
+        // 在 IDE 插件类加载隔离下不可靠，这里显式注册到全局 registry。
+        // native 库在首次解码时才加载，注册本身无副作用；
+        // 若注册失败，webp 文件会按不可解码文件跳过，不影响其他格式。
+        try {
+            javax.imageio.spi.IIORegistry.getDefaultInstance()
+                    .registerServiceProvider(new com.luciad.imageio.webp.WebPImageReaderSpi());
+        }
+        catch (Throwable ignored) {
+        }
+    }
+
     private final Path cacheDir;
 
     public ScaledImageCache(@NotNull Path cacheDir) {
@@ -155,7 +168,13 @@ public final class ScaledImageCache {
                 int n = (int) Math.floor(Math.min(fullW / (double) out.width, fullH / (double) out.height));
                 ImageReadParam param = reader.getDefaultReadParam();
                 if (n > 1) {
-                    param.setSourceSubsampling(n, n, 0, 0);
+                    try {
+                        param.setSourceSubsampling(n, n, 0, 0);
+                    }
+                    catch (UnsupportedOperationException e) {
+                        // webp 等 JNI reader 不支持子采样：回退全尺寸解码，后续在 Java 层缩放
+                        param = reader.getDefaultReadParam();
+                    }
                 }
                 return reader.read(0, param);
             }

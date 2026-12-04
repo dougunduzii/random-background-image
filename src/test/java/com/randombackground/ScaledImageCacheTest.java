@@ -99,6 +99,24 @@ class ScaledImageCacheTest {
     }
 
     @Test
+    void webpIsDecodable() throws Exception {
+        // test-sample.webp 为 800x600 RGB 样例；webp-imageio SPI 在 ScaledImageCache 静态块中显式注册
+        Path source = tempDir.resolve("sample.webp");
+        try (var in = getClass().getResourceAsStream("/test-sample.webp")) {
+            assertNotNull(in, "测试资源 test-sample.webp 缺失");
+            Files.copy(in, source);
+        }
+        ScaledImageCache cache = new ScaledImageCache(tempDir.resolve("cache"));
+        Path scaled = cache.getScaled(source, 1920, 1080);
+        assertNotNull(scaled, "webp 必须可解码");
+        BufferedImage result = ImageIO.read(scaled.toFile());
+        assertNotNull(result);
+        // 800x600 小于目标尺寸，coverFit 不放大，输出保持原尺寸
+        assertEquals(800, result.getWidth());
+        assertEquals(600, result.getHeight());
+    }
+
+    @Test
     void brokenFileReturnsNull() throws Exception {
         Path broken = tempDir.resolve("broken.png");
         Files.write(broken, new byte[]{0, 1, 2, 3, 4, 5});
