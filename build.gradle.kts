@@ -7,7 +7,8 @@ group = "com.randombackground"
 version = "1.0.0"
 
 repositories {
-    maven("https://maven.aliyun.com/repository/public")
+    // Uncomment for faster downloads in mainland China:
+    // maven("https://maven.aliyun.com/repository/public")
     mavenCentral()
     intellijPlatform {
         defaultRepositories()
@@ -16,10 +17,15 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        local("E:/GoLand 2026.3")
+        // Downloads the IDE automatically (cached in Gradle home).
+        // Any 2025.2+ IDE works; IC is the smallest.
+        create("IC", "2025.2")
+        // Or point at a locally installed IDE to skip the download:
+        // local("E:/GoLand 2026.3")
     }
     implementation("com.github.gotson:webp-imageio:0.2.2")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("junit:junit:4.13.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
@@ -52,6 +58,6 @@ intellijPlatform {
 }
 
 tasks.named<org.jetbrains.intellij.platform.gradle.tasks.RunIdeTask>("runIde") {
-    // 启动时直接打开测试项目，触发 StartupActivity
-    args = listOf("E:/desktop/repos/random-background-img-jetbrains-ide/testproject")
+    // Open a project directly so the startup activity fires on boot:
+    // args = listOf("E:/path/to/some/test-project")
 }
