@@ -1,5 +1,7 @@
 # Random Background Image
 
+**English** | **[简体中文](README.zh-CN.md)**
+
 A lightweight JetBrains IDE plugin that sets custom background images for your editor
 and rotates them automatically — with a strong focus on **minimal memory footprint**.
 
