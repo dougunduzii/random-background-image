@@ -41,6 +41,9 @@ public final class BackgroundSettingsConfigurable implements Configurable {
         FileChooserDescriptor descriptor = new FileChooserDescriptor(true, true, false, false, false, false)
                 .withTitle("选择图片路径")
                 .withDescription("选择一张图片，或包含图片的文件夹");
+        // 原生 AWT 文件对话框在"文件+文件夹"混合模式下选择文件夹会直接关闭且不回填路径，
+        // 强制使用 IDE 内置 Swing 选择器规避
+        descriptor.setForcedToUseIdeaFileChooser(true);
         pathField.addBrowseFolderListener(null, descriptor);
     }
 

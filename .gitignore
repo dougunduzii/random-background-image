@@ -4,4 +4,6 @@ out/
 .idea/
 *.iml
 .intellijPlatform/
-shot*.png rot_*.png settings_panel.png
+shot*.png
+rot_*.png
+settings_panel.png
