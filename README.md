@@ -24,7 +24,7 @@ and rotates them automatically — with a strong focus on **minimal memory footp
 
 ## Installation
 
-1. Download `random-background-image-1.0.0.zip` from
+1. Download `random-background-image-1.0.1.zip` from
    [Releases](../../releases) (or build it yourself, see below)
 2. `Settings` → `Plugins` → ⚙ → `Install Plugin from Disk…` → select the zip
 3. Restart the IDE

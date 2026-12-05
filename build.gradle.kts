@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.randombackground"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     // Uncomment for faster downloads in mainland China:
@@ -50,7 +50,7 @@ intellijPlatform {
     pluginConfiguration {
         id = "com.randombackground"
         name = "Random Background Image"
-        version = "1.0.0"
+        version = "1.0.1"
         ideaVersion {
             sinceBuild = "252"
         }

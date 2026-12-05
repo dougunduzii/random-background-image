@@ -23,7 +23,7 @@
 
 ## 安装
 
-1. 从 [Releases](../../releases) 下载 `random-background-image-1.0.0.zip`（或自行构建，见下文）
+1. 从 [Releases](../../releases) 下载 `random-background-image-1.0.1.zip`（或自行构建，见下文）
 2. `设置` → `插件` → ⚙ → `从磁盘安装插件…` → 选择 zip 文件
 3. 重启 IDE
 4. 在 `设置` → `外观与行为` → `Random Background Image` 中配置
