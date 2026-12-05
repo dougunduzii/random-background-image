@@ -58,6 +58,9 @@ intellijPlatform {
 }
 
 tasks.named<org.jetbrains.intellij.platform.gradle.tasks.RunIdeTask>("runIde") {
-    // Open a project directly so the startup activity fires on boot:
-    // args = listOf("E:/path/to/some/test-project")
+    // Open a project directly so the startup activity fires on boot.
+    // The directory only needs to exist; contents don't matter.
+    val testProjectDir = rootDir.resolve(".sandbox-test")
+    testProjectDir.mkdirs()
+    args = listOf(testProjectDir.absolutePath)
 }

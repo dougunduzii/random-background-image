@@ -1,5 +1,6 @@
 package com.randombackground;
 
+import com.intellij.ide.IdeEventQueue;
 import com.intellij.ide.util.PropertiesComponent;
 import com.intellij.openapi.Disposable;
 import com.intellij.openapi.application.ApplicationManager;
@@ -29,6 +30,15 @@ public final class RotationService implements Disposable {
 
     private static final Logger LOG = Logger.getInstance(RotationService.class);
     private static final int MAX_ATTEMPTS_PER_ROTATION = 3;
+    /**
+     * 无键鼠输入达到该时长即暂停轮换。锁屏/离开/睡眠期间轮换毫无意义，
+     * 反而会在图形管线脆弱期（唤醒瞬间 volatile image 失效重建）持续制造
+     * 渲染压力——实机曾因此出现唤醒后 repaint 积压淹没 EDT 的事故。
+     * 阈值取 10 分钟：覆盖纯阅读场景（滚屏/击键即重置），整夜挂机可省 97% 无谓开销。
+     * 可用 -Drandombackground.idle.minutes=N 覆盖（沙箱测试取小值）。
+     */
+    private static final long IDLE_TIMEOUT_MS =
+            Long.parseLong(System.getProperty("randombackground.idle.minutes", "10")) * 60_000L;
 
     private final ScheduledExecutorService executor;
     private final ScaledImageCache cache;
@@ -128,6 +138,11 @@ public final class RotationService implements Disposable {
     private void rotate() {
         BackgroundSettings.State s = BackgroundSettings.getInstance().snapshot();
         if (!s.enabled || s.imagePath.isBlank()) {
+            return;
+        }
+        long idleMs = IdeEventQueue.getInstance().getIdleTime();
+        if (idleMs >= IDLE_TIMEOUT_MS) {
+            // 用户离开：跳过本次轮换。播放位置不动，恢复活动后由下一次 tick 自然接续
             return;
         }
         Dimension target = ScaledImageCache.screenTarget();

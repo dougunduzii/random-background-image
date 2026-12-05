@@ -19,6 +19,7 @@ and rotates them automatically — with a strong focus on **minimal memory footp
 - **"Next Background Image" action**: editor context menu, editor tab context menu, and View menu
 - **Formats**: PNG, JPG, GIF, BMP, **WebP**
 - Resumes rotation automatically after IDE restart
+- **Auto-pause when idle**: rotation pauses after 10 minutes without keyboard/mouse input (covers lock screen and sleep), and resumes on the next tick after you return — no pointless GPU/memory churn while the IDE is unattended overnight
 - Skips corrupt or deleted files without interrupting rotation
 
 ## Installation
