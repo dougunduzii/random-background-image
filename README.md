@@ -24,11 +24,22 @@ and rotates them automatically — with a strong focus on **minimal memory footp
 
 ## Installation
 
+**From JetBrains Marketplace (recommended)**
+
+1. `Settings` → `Plugins` → `Marketplace` tab
+2. Search for **Random Background Image** → `Install`
+3. Restart the IDE
+
+The marketplace version receives automatic update notifications in the IDE.
+
+**Manual installation**
+
 1. Download `random-background-image-1.0.1.zip` from
    [Releases](../../releases) (or build it yourself, see below)
 2. `Settings` → `Plugins` → ⚙ → `Install Plugin from Disk…` → select the zip
 3. Restart the IDE
-4. Configure under `Settings` → `Appearance & Behavior` → `Random Background Image`
+
+After installation, configure under `Settings` → `Appearance & Behavior` → `Random Background Image`.
 
 ## Usage
 
