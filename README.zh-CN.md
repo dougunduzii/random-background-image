@@ -4,6 +4,8 @@
 
 一个轻量级 JetBrains IDE 插件：为编辑器设置自定义背景图片并自动轮换——核心设计目标是**极低的内存占用**。
 
+[![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/36818?label=JetBrains%20Marketplace)](https://plugins.jetbrains.com/plugin/36818-random-background-image)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/36818)](https://plugins.jetbrains.com/plugin/36818-random-background-image)
 ![Platform](https://img.shields.io/badge/platform-IntelliJ%202025.2%2B-blue)
 ![Java](https://img.shields.io/badge/bytecode-Java%2021-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -27,6 +29,7 @@
 
 1. `设置` → `插件` → `Marketplace` 标签页
 2. 搜索 **Random Background Image** → `安装`
+   （或从[插件市场页面](https://plugins.jetbrains.com/plugin/36818-random-background-image)安装）
 3. 重启 IDE
 
 通过市场安装的版本可在 IDE 内自动接收更新提醒。

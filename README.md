@@ -5,6 +5,8 @@
 A lightweight JetBrains IDE plugin that sets custom background images for your editor
 and rotates them automatically — with a strong focus on **minimal memory footprint**.
 
+[![JetBrains Marketplace](https://img.shields.io/jetbrains/plugin/v/36818?label=JetBrains%20Marketplace)](https://plugins.jetbrains.com/plugin/36818-random-background-image)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/36818)](https://plugins.jetbrains.com/plugin/36818-random-background-image)
 ![Platform](https://img.shields.io/badge/platform-IntelliJ%202025.2%2B-blue)
 ![Java](https://img.shields.io/badge/bytecode-Java%2021-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -28,6 +30,7 @@ and rotates them automatically — with a strong focus on **minimal memory footp
 
 1. `Settings` → `Plugins` → `Marketplace` tab
 2. Search for **Random Background Image** → `Install`
+   (or install from the [marketplace page](https://plugins.jetbrains.com/plugin/36818-random-background-image))
 3. Restart the IDE
 
 The marketplace version receives automatic update notifications in the IDE.
